@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Wendy's Pizza Party Awards</title>
+
+<style>
+
+body{
+text-align:center;
+font-family:Arial;
+background:linear-gradient(45deg, red, orange, yellow);
+}
+
+h1{
+font-size:50px;
+color:white;
+}
+
+.question{
+font-size:28px;
+margin-top:30px;
+}
+
+button{
+font-size:20px;
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:white;
+}
+
+button:hover{
+background:gold;
+}
+
+#next{
+background:black;
+color:white;
+font-size:22px;
+}
+
+#result{
+font-size:40px;
+color:blue;
+margin-top:40px;
+font-weight:bold;
+}
+
+#funpic{
+display:none;
+margin-top:20px;
+}
+
+</style>
+
+<script>
+
+let step = 0;
+
+function nextQuestion(){
+
+step++;
+
+if(step == 1){
+document.getElementById("question").innerHTML =
+"Who was the BEST dancer at the pizza party? 🕺";
+}
+
+if(step == 2){
+document.getElementById("question").innerHTML =
+"Who made the least mess at the party? 🍕";
+}
+
+if(step == 3){
+document.getElementById("question").innerHTML =
+"Who helped with closing even when not on the clock? 💪";
+}
+
+if(step == 4){
+document.getElementById("question").innerHTML =
+"💻 Connecting to Wendy's pizza party server... <br><br> Hacking pizza data... 🍕 <br> Scanning dance moves... 🕺 <br> Calculating manager energy... ⚡ <br><br> 👉 Press NEXT to reveal the winner";
+}
+
+if(step == 5){
+document.getElementById("result").innerHTML =
+"🏆 PARTY MVP: SAT 😎 <br> Thanks everyone for an awesome pizza party! Have a GREAT day! 🍔---- account hacked..........";
+
+document.getElementById("funpic").style.display = "block";
+}
+
+}
+
+function vote(choice){
+document.getElementById("vote").innerHTML =
+"You voted: " + choice + " 👀";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>🍕 Wendy's Pizza Party Awards 🍔</h1>
+
+<p id="question" class="question">
+Press Next to start the awards
+</p>
+
+<div>
+<button onclick="vote('Sat 😎')">Sat 😎</button>
+<button onclick="vote('Someone else 🤔')">Someone else 🤔</button>
+<button onclick="vote('Everyone 😂')">Everyone 😂</button>
+</div>
+
+<p id="vote"></p>
+
+<br>
+
+<button id="next" onclick="nextQuestion()">Next</button>
+
+<p id="result"></p>
+
+<img id="funpic"
+src="https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif"
+width="300">
+
+</body>
+
+</html>
